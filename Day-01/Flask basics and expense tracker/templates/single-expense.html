@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="analytics-card expense-detail-card">
+
+        <!-- Page Header -->
+        <div class="analytics-header">
+            <div>
+                <h2>Expense Details</h2>
+                <p>View and manage your transaction.</p>
+            </div>
+        </div>
+
+        <!-- Expense Information -->
+        <div class="expense-detail-list">
+
+            <div class="expense-detail-row">
+                <span>Description</span>
+                <strong>{{ expense.description }}</strong>
+            </div>
+
+            <div class="expense-detail-row">
+                <span>Amount</span>
+                <strong class="expense-amount">
+                    ₹{{ "%.2f"|format(expense.amount) }}
+                </strong>
+            </div>
+
+            <div class="expense-detail-row">
+                <span>Category</span>
+                <strong>{{ expense.category }}</strong>
+            </div>
+
+            <div class="expense-detail-row">
+                <span>Date</span>
+                <strong>{{ expense.date.strftime('%d-%m-%Y') }}</strong>
+            </div>
+
+            <div class="expense-detail-row">
+                <span>Expense ID</span>
+                <strong>#{{ expense.id }}</strong>
+            </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="expense-detail-actions">
+
+            <a href="{{ url_for('expenses') }}"
+               class="dashboard-add-btn">
+                ← Back to Expenses
+            </a>
+
+            <form
+                method="POST"
+                action="{{ url_for('delete_expense', expense_id=expense.id) }}"
+                onsubmit="return confirm('Are you sure you want to delete this expense?');"
+            >
+
+                <button type="submit" class="delete-expense-btn">
+                    Delete Expense
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

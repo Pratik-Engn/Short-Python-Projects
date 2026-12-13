@@ -54,24 +54,46 @@ def home():
 
 
 
-@app.route('/expenses', methods=['GET', 'POST'])
+@app.route('/expenses')
 def expenses():
 
-    # Step 1: Check whether the user is logged in
     if not check_user_logged_in():
         flash('Please log in to access your expenses.', 'danger')
         return redirect(url_for('login'))
 
-    # Step 2: Retrieve the logged-in user from database
+    # Get the logged-in user
     current_user = db.session.get(User, session['user_id'])
 
-    # Step 3: Retrieve expenses belonging to this user
-    user_expenses = current_user.expenses if current_user else []
+    if current_user is None:
+        session.clear()
+        return redirect(url_for('login'))
 
-    # Step 4: Display expenses
+    # Retrieve all expenses belonging to this user
+    user_expenses = Expense.query.filter_by(
+        user_id=current_user.id
+    ).order_by(Expense.date.desc()).all()
+
     return render_template(
         'expenses.html',
         expenses=user_expenses
+    )
+
+@app.route('/expense/<int:expense_id>')
+def expense_detail(expense_id):
+
+    if not check_user_logged_in():
+        flash('Please log in to continue.', 'danger')
+        return redirect(url_for('login'))
+
+    # Retrieve only the expense belonging to the logged-in user
+    expense = Expense.query.filter_by(
+        id=expense_id,
+        user_id=session['user_id']
+    ).first_or_404()
+
+    return render_template(
+        'single_expense.html',
+        expense=expense
     )
 
 
