@@ -125,12 +125,15 @@ def dashboard():
 
     n_categories = len(breakdown)
 
+    
     return render_template(
-        'dashboard.html',
-        total=total,
-        transaction_count=transaction_count,
-        n_categories=n_categories,
-        spend_by_category=breakdown)
+    'dashboard.html',
+    total_spent=total,
+    total_transactions=transaction_count,
+    total_categories=n_categories,
+    spend_by_category=breakdown
+)
+
 
 
 

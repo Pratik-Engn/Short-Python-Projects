@@ -1,58 +1,95 @@
-{% extends 'base.html' %}
-
-{% block title %}Dashboard - Expense Tracker{% endblock %}
+    
+{% extends "base.html" %}
 
 {% block content %}
 
-    <h2 style="margin-bottom: 1rem; color: var(--gold);">
-        Welcome
-    </h2>
+<div class="dashboard-container">
 
-    <p>Here you can view and manage your expenses.</p>
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div>
+            <h1>Welcome Back!</h1>
+            <p>Here's your financial overview.</p>
+        </div>
+        <a href="{{ url_for('add_expense') }}" class="dashboard-add-btn">
+            + Add Expense
+        </a>
+    </div>
 
-    <div class="summary-grid">
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
 
-        <div class="card">
-            <h3>{{ total| round(2) }}</h3>
+        <div class="stat-card">
+            <div class="stat-icon">₹</div>
             <p>Total Expenses</p>
+            <h2>₹{{ "%.2f"|format(total_spent) }}</h2>
+            <span class="stat-description">Your total spending</span>
         </div>
 
-        <div class="card">
-            <h3>{{ transaction_count }}</h3>
+        <div class="stat-card">
+            <div class="stat-icon">▤</div>
             <p>Transactions</p>
+            <h2>{{ total_transactions }}</h2>
+            <span class="stat-description">Total recorded expenses</span>
         </div>
 
-        <div class="card">
-            <h3>{{ n_categories }}</h3>
+        <div class="stat-card">
+            <div class="stat-icon">◉</div>
             <p>Categories</p>
+            <h2>{{ total_categories }}</h2>
+            <span class="stat-description">Spending categories</span>
         </div>
 
     </div>
 
-    <div class="card">
+    <!-- Spending Analytics -->
+    <div class="analytics-card">
 
-        <h3>Spending by Category</h3>
+        <div class="analytics-header">
+            <div>
+                <h2>Spending by Category</h2>
+                <p>Your category-wise spending breakdown</p>
+            </div>
+        </div>
 
         {% if spend_by_category %}
 
-            {% for category, amount in spend_by_category.items() %}
+            <div class="category-list">
 
-                <div>
-                    <span>{{ category }}:</span>
-                    <span>{{ amount }}</span>
-                </div>
+                {% for category, amount in spend_by_category.items() %}
 
-            {% endfor %}
+                    <div class="category-item">
+
+                        <div class="category-info">
+                            <span>{{ category }}</span>
+                            <strong>₹{{ "%.2f"|format(amount) }}</strong>
+                        </div>
+
+                        <div class="category-progress">
+                            <div class="category-progress-fill"
+                                 style="width: {{ (amount / total_spent * 100) if total_spent else 0 }}%;">
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
 
         {% else %}
 
-            <p>
-                No expense yet!
-                <a href="{{ url_for('add_expense') }}">Add one</a>.
-            </p>
+            <div class="empty-state">
+                <div class="empty-icon">₹</div>
+                <h3>No expenses yet</h3>
+                <p>Start tracking your spending by adding your first expense.</p>
+                <a href="{{ url_for('add_expense') }}">Add your first expense</a>
+            </div>
 
         {% endif %}
 
     </div>
+
+</div>
 
 {% endblock %}
