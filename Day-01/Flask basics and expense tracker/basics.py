@@ -75,15 +75,30 @@ def expenses():
     )
 
 
-@app.route('/expenses/delete/<int:expense_Id>', methods=['POST'])
-def delete_expense(expense_Id):
+
+@app.route('/expenses/delete/<int:expense_id>', methods=['POST'])
+def delete_expense(expense_id):
+
     if not check_user_logged_in():
-            flash('Please log in to access the expenses.', 'danger')
-            return redirect(url_for('login'))
-    user_expenses[:] = [
-        expense for expense in user_expenses
-        if expense.id != expense_Id
-    ]
+        flash('Please log in to access your expenses.', 'danger')
+        return redirect(url_for('login'))
+
+    
+    expense = Expense.query.filter_by(
+        id=expense_id,
+        user_id=session['user_id']
+    ).first()
+
+   
+    if expense is None:
+        flash('Expense not found.', 'danger')
+        return redirect(url_for('expenses'))
+
+    
+    db.session.delete(expense)
+    db.session.commit()
+
+    flash('Expense deleted successfully!', 'success')
 
     return redirect(url_for('expenses'))
 
