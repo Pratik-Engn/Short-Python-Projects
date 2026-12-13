@@ -65,11 +65,14 @@
                             <strong>₹{{ "%.2f"|format(amount) }}</strong>
                         </div>
 
-                        <div class="category-progress">
-                            <div class="category-progress-fill"
-                                 style="width: {{ (amount / total_spent * 100) if total_spent else 0 }}%;">
-                            </div>
-                        </div>
+                        
+                         <div class="category-progress">
+                          <div
+                            class="category-progress-fill"
+                            style="width: {{ ((amount / total_spent) * 100) if total_spent > 0 else 0 }}%;">
+                    </div>
+           </div>
+
 
                     </div>
 

@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="expense-not-found-card">
+
+        <div class="not-found-icon">!</div>
+
+        <h1>{{ error_title }}</h1>
+
+        <p class="not-found-message">
+            {{ error_message }}
+        </p>
+
+        {% if error_detail %}
+            <p class="not-found-description">
+                {{ error_detail }}
+            </p>
+        {% endif %}
+
+        <div class="not-found-id">
+            Error Code: {{ error_code }}
+        </div>
+
+        <a href="{{ url_for('dashboard') if 'user_id' in session else url_for('home') }}"
+           class="dashboard-add-btn">
+            ← Return to Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

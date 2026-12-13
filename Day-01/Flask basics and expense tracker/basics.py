@@ -78,24 +78,33 @@ def expenses():
         expenses=user_expenses
     )
 
+
 @app.route('/expense/<int:expense_id>')
 def expense_detail(expense_id):
 
+    # Step 1: Check login
     if not check_user_logged_in():
         flash('Please log in to continue.', 'danger')
         return redirect(url_for('login'))
 
-    # Retrieve only the expense belonging to the logged-in user
+    # Step 2: Retrieve the expense belonging to this user
     expense = Expense.query.filter_by(
         id=expense_id,
         user_id=session['user_id']
-    ).first_or_404()
+    ).first()
 
+    # Step 3: If expense does not exist, show custom page
+    if expense is None:
+        return render_template(
+            'expense_not_found.html',
+            expense_id=expense_id
+        ), 404
+
+    # Step 4: If expense exists, show its details
     return render_template(
         'single_expense.html',
         expense=expense
     )
-
 
 
 @app.route('/expenses/delete/<int:expense_id>', methods=['POST'])
@@ -270,6 +279,45 @@ def logout():
     session.clear()
     flash('You have been logged out.', 'success')
     return redirect(url_for('home'))
+
+
+# ==========================================
+# COMMON ERROR HANDLERS
+# ==========================================
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template(
+        'error.html',
+        error_title='Page Not Found',
+        error_message="Sorry! We couldn't find the page you're looking for.",
+        error_detail="The page may have been moved, deleted, or the URL may be incorrect.",
+        error_code=404
+    ), 404
+
+
+@app.errorhandler(403)
+def forbidden(error):
+    return render_template(
+        'error.html',
+        error_title='Access Forbidden',
+        error_message="You don't have permission to access this resource.",
+        error_detail="Please check your account permissions and try again.",
+        error_code=403
+    ), 403
+
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    db.session.rollback()
+
+    return render_template(
+        'error.html',
+        error_title='Something Went Wrong',
+        error_message="An unexpected error occurred.",
+        error_detail="Please try again later.",
+        error_code=500
+    ), 500
 
 
 if __name__ == "__main__":
