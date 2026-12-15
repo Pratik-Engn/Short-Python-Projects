@@ -9,3 +9,6 @@ c=float(input("enter the third side of triangle"))
 s=(a+b+c)/2
 area=(s*(s-a)*(s-b)*(s-c))**0.5
 print("the area of triangle is", area);
+
+x="hello world"
+print(x)
