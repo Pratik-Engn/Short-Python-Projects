@@ -28,4 +28,14 @@ class ApplicationForm(FlaskForm):
     Address = StringField('Address', validators=[DataRequired(), Length(min=5, max=100)])
     Gender = StringField('Gender', validators=[DataRequired()])
     Blood_Group = StringField('Blood Group', validators=[DataRequired()])
-    
+
+class Application(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), unique=False, nullable=False)
+
+
+    Name = db.Column(db.String(50), nullable=False)
+    Mobile_Number = db.Column(db.String(10), nullable=False)
+    Address = db.Column(db.String(100), nullable=False)
+    Gender = db.Column(db.String(10), nullable=False)
+    Blood_Group = db.Column(db.String(5), nullable=False)
