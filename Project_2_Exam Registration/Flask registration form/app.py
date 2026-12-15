@@ -11,21 +11,21 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 
 db = SQLAlchemy(app)
 
-class RegisteruserFlaskForm(FlaskForm):
-    username = StringField('Username', validators=[DataRequired(), Length(min=2, max=20)])
-    email = StringField('Email', validators=[DataRequired(), Email()])
-    password = PasswordField('Password', validators=[DataRequired(), Length(min=6, max=20)])
-
-class user(db.Model):
+class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(20), unique=True, nullable=False)
-    email = db.Column(db.String(120), unique=True, nullable=False)
-    password = db.Column(db.String(60), nullable=False)
+    username = db.Column(db.String(20), unique=True)
+    email = db.Column(db.String(120), unique=True)
+    password = db.Column(db.String(255))
 
-class registrationform(Form):
-    Name = StringField('Name', [validators.Length(min=1, max=50)])
-    Mobile_Number = StringField('Mobile', [validators.Length(min=10, max=10)])
-    Address = StringField('Address', [validators.Length(min=1, max=100)])
-    Gender = StringField('Gender', [validators.Length(min=1, max=10)])
-    BloodGroup = StringField('Blood Group', [validators.Length(min=1, max=5)])
+class RegisterForm(FlaskForm):
+    username = StringField('Username')
+    email = StringField('Email')
+    password = PasswordField('Password')
+
+class ApplicationForm(FlaskForm):
+    Name = StringField('Full Name', validators=[DataRequired(), Length(min=2, max=50)])
+    Mobile_Number = StringField('Mobile Number', validators=[DataRequired(), Length(min=10, max=10)])
+    Address = StringField('Address', validators=[DataRequired(), Length(min=5, max=100)])
+    Gender = StringField('Gender', validators=[DataRequired()])
+    Blood_Group = StringField('Blood Group', validators=[DataRequired()])
     
