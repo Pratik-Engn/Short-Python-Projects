@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, flash, render_template, request, redirect, session, url_for
 from wtforms import Form, StringField, PasswordField, validators
 from flask_wtf import FlaskForm
 from werkzerk.security import generate_password_hash, check_password_hash
@@ -39,3 +39,17 @@ class Application(db.Model):
     Address = db.Column(db.String(100), nullable=False)
     Gender = db.Column(db.String(10), nullable=False)
     Blood_Group = db.Column(db.String(5), nullable=False)
+
+def __str__(self):
+    return f'<Application {self.Name}>'
+
+def check_user_logged_in():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+
+@app.route('/')
+def home():
+    flash("Forms of liability!", "Success")
+    return render_template('home.html')
+
