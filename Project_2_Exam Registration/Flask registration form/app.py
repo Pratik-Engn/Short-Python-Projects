@@ -122,17 +122,18 @@ def dashboard():
     if login_check:
         return login_check
 
+    # Check whether this user has already submitted an application
+    existing_application = Application.query.filter_by(
+        user_id=session['user_id']
+    ).first()
+
+    if existing_application:
+        flash('You have already submitted your application!', 'warning')
+        return render_template('dashboard.html', form=None)
+
     form = ApplicationForm()
 
     if form.validate_on_submit():
-
-        existing_application = Application.query.filter_by(
-            user_id=session['user_id']
-        ).first()
-
-        if existing_application:
-            flash('You have already submitted an application!', 'warning')
-            return redirect(url_for('dashboard'))
 
         new_application = Application(
             user_id=session['user_id'],
@@ -147,6 +148,7 @@ def dashboard():
         db.session.commit()
 
         flash('Application submitted successfully!', 'success')
+
         return redirect(url_for('dashboard'))
 
     return render_template('dashboard.html', form=form)
