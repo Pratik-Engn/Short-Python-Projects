@@ -198,3 +198,6 @@ def admin():
             flash('Invalid username or password.', 'danger')
 
     return render_template('admin_login.html', form=form)
+
+if __name__ == '__main__':
+    app.run(debug=True)
