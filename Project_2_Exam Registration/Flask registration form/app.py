@@ -60,7 +60,7 @@ class Application(db.Model):
 
     reviewed_by = db.Column(db.Integer,db.ForeignKey('admin.id'),nullable=True)
 
-    
+
 def __str__(self):
     return f'<Application {self.Name}>'
 
@@ -173,3 +173,28 @@ def dashboard():
         return redirect(url_for('dashboard'))
 
     return render_template('dashboard.html', form=form)
+
+@app.route('/logout')
+def logout():
+    session.pop('user_id', None)
+    flash('Successfully logged out!', 'success')
+    return redirect(url_for('home'))
+
+@app.route('/admin', methods=['GET', 'POST'])
+def admin():
+    form = RegisterForm()
+
+    if form.validate_on_submit():
+        username = form.username.data
+        password = form.password.data
+
+        admin = Admin.query.filter_by(username=username).first()
+
+        if admin and check_password_hash(admin.password, password):
+            session['admin_id'] = admin.id
+            flash('Successfully logged in as admin!', 'success')
+            return redirect(url_for('admin_dashboard'))
+        else:
+            flash('Invalid username or password.', 'danger')
+
+    return render_template('admin_login.html', form=form)
