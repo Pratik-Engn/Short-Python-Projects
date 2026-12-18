@@ -61,8 +61,8 @@ class Application(db.Model):
     reviewed_by = db.Column(db.Integer,db.ForeignKey('admin.id'),nullable=True)
 
 
-def __str__(self):
-    return f'<Application {self.Name}>'
+    def __str__(self):
+      return f'<Application {self.Name}>'
 
 def check_user_logged_in():
     if 'user_id' not in session:
