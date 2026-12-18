@@ -36,8 +36,13 @@ class ApplicationForm(FlaskForm):
 
 class Application(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), unique=False, nullable=False)
 
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey('user.id'),
+        unique=True,
+        nullable=False
+    )
 
     Name = db.Column(db.String(50), nullable=False)
     Mobile_Number = db.Column(db.String(10), nullable=False)
@@ -45,6 +50,17 @@ class Application(db.Model):
     Gender = db.Column(db.String(10), nullable=False)
     Blood_Group = db.Column(db.String(5), nullable=False)
 
+    status = db.Column(
+        db.String(20),
+        default='Pending',
+        nullable=False
+    )
+
+    reviewed_at = db.Column(db.DateTime,nullable=True)
+
+    reviewed_by = db.Column(db.Integer,db.ForeignKey('admin.id'),nullable=True)
+
+    
 def __str__(self):
     return f'<Application {self.Name}>'
 
