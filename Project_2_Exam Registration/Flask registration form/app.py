@@ -1,7 +1,7 @@
 from flask import Flask, flash, render_template, request, redirect, session, url_for
 from wtforms import Form, StringField, PasswordField, validators
 from flask_wtf import FlaskForm
-from werkzerk.security import generate_password_hash, check_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from wtforms.validators import DataRequired, Email, Length
 import email_validator
 from flask_sqlalchemy import SQLAlchemy
@@ -53,3 +53,100 @@ def home():
     flash("Forms of liability!", "Success")
     return render_template('home.html')
 
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegisterForm()
+
+    if form.validate_on_submit():
+
+        username = form.username.data
+        email = form.email.data
+        password = form.password.data
+
+        existing_user = User.query.filter(
+            (User.email == email) |
+            (User.username == username)
+        ).first()
+
+        if existing_user:
+
+            if existing_user.email == email:
+                flash('Email already registered. Please login.', 'warning')
+
+            elif existing_user.username == username:
+                flash('Username already taken.', 'warning')
+
+            return redirect(url_for('register'))
+
+        hashed_password = generate_password_hash(password)
+
+        new_user = User(
+            username=username,
+            email=email,
+            password=hashed_password
+        )
+
+        db.session.add(new_user)
+        db.session.commit()
+
+        flash('Successfully registered!', 'success')
+
+        return redirect(url_for('login'))
+
+    return render_template('register.html', form=form)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    form = RegisterForm()
+
+    if form.validate_on_submit():
+        email = form.email.data
+        password = form.password.data
+
+        user = User.query.filter_by(email=email).first()
+
+        if user and check_password_hash(user.password, password):
+            session['user_id'] = user.id
+            flash('Successfully logged in!', 'success')
+            return redirect(url_for('dashboard'))
+        else:
+            flash('Invalid email or password.', 'danger')
+
+    return render_template('login.html', form=form)
+
+@app.route('/dashboard', methods=['GET', 'POST'])
+def dashboard():
+
+    login_check = check_user_logged_in()
+
+    if login_check:
+        return login_check
+
+    form = ApplicationForm()
+
+    if form.validate_on_submit():
+
+        existing_application = Application.query.filter_by(
+            user_id=session['user_id']
+        ).first()
+
+        if existing_application:
+            flash('You have already submitted an application!', 'warning')
+            return redirect(url_for('dashboard'))
+
+        new_application = Application(
+            user_id=session['user_id'],
+            Name=form.Name.data,
+            Mobile_Number=form.Mobile_Number.data,
+            Address=form.Address.data,
+            Gender=form.Gender.data,
+            Blood_Group=form.Blood_Group.data
+        )
+
+        db.session.add(new_application)
+        db.session.commit()
+
+        flash('Application submitted successfully!', 'success')
+        return redirect(url_for('dashboard'))
+
+    return render_template('dashboard.html', form=form)
