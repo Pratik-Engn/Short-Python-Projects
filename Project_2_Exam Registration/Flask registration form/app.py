@@ -199,5 +199,17 @@ def admin():
 
     return render_template('admin_login.html', form=form)
 
+
+
+@app.route('/admin/login', methods=['GET', 'POST'])
+def admin_login():
+    form = AdminLoginForm()
+
+    if form.validate_on_submit():
+        # Admin authentication will go here
+        pass
+
+    return render_template('admin_login.html', form=form)
+
 if __name__ == '__main__':
     app.run(debug=True)
