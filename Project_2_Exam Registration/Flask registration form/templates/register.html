@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | RegisterHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="register-page">
+
+    <header class="navbar">
+        <div class="logo">
+            <h2>Register<span>Hub</span></h2>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="home-link">
+            Back to Home <span>→</span>
+        </a>
+    </header>
+
+    <main class="register-main">
+
+        <section class="register-wrapper">
+
+            <div class="register-intro">
+                <span class="welcome-tag">ACCOUNT REGISTRATION</span>
+
+                <h1>Start your journey<br>
+                    <span>with us.</span>
+                </h1>
+
+                <p>
+                    Create your account to access the registration
+                    portal and manage your application in one place.
+                </p>
+
+                <div class="intro-points">
+                    <div>
+                        <span class="check-icon">✓</span>
+                        Simple registration process
+                    </div>
+
+                    <div>
+                        <span class="check-icon">✓</span>
+                        Convenient application tracking
+                    </div>
+
+                    <div>
+                        <span class="check-icon">✓</span>
+                        Dedicated applicant dashboard
+                    </div>
+                </div>
+            </div>
+
+            <div class="register-card">
+
+                <div class="card-heading">
+                    <h2>Create an account</h2>
+                    <p>Fill in the details below to get started.</p>
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('register') }}">
+
+                    {{ form.hidden_tag() }}
+
+                    <div class="form-group">
+                        {{ form.username.label(class="form-label") }}
+
+                        {{ form.username(
+                            class="form-control",
+                            placeholder="Enter your username"
+                        ) }}
+
+                        {% for error in form.username.errors %}
+                            <span class="error-message">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.email.label(class="form-label") }}
+
+                        {{ form.email(
+                            class="form-control",
+                            placeholder="Enter your email address"
+                        ) }}
+
+                        {% for error in form.email.errors %}
+                            <span class="error-message">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.password.label(class="form-label") }}
+
+                        {{ form.password(
+                            class="form-control",
+                            placeholder="Create a secure password"
+                        ) }}
+
+                        {% for error in form.password.errors %}
+                            <span class="error-message">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="register-button">
+                        Create Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="login-redirect">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Sign in</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="register-footer">
+        <p>© 2026 RegisterHub. All rights reserved.</p>
+        <p>Simple. Secure. Convenient.</p>
+    </footer>
+
+</body>
+</html>
