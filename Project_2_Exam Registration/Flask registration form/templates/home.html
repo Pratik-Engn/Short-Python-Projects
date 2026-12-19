@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Portal</title>
+
+    
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h2>Register<span>Hub</span></h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+        </div>
+
+    </header>
+
+
+    <!-- Main Home Section -->
+    <main>
+
+        <section class="home-container" id="home">
+
+            <div class="welcome-content">
+
+                <span class="welcome-tag">
+                    WELCOME TO OUR PORTAL
+                </span>
+
+                <h1>
+                    Your Registration.<br>
+                    Your Journey.
+                    <span>One Platform.</span>
+                </h1>
+
+                <p>
+                    Welcome to our registration portal.
+                    Create your account, submit your application,
+                    and keep track of your application status
+                    through a simple and convenient platform.
+                </p>
+
+            </div>
+
+
+            <!-- Three Portal Options -->
+            <div class="portal-options">
+
+                <div class="portal-card">
+
+                    <div class="card-icon">01</div>
+
+                    <h3>New Registration</h3>
+
+                    <p>
+                        New here? Create your account
+                        and get started.
+                    </p>
+
+                    <a href="{{ url_for('register') }}"
+                       class="portal-button">
+                        Register →
+                    </a>
+
+                </div>
+
+
+                <div class="portal-card">
+
+                    <div class="card-icon">02</div>
+
+                    <h3>Applicant Login</h3>
+
+                    <p>
+                        Already registered?
+                        Log in to access your application.
+                    </p>
+
+                    <a href="{{ url_for('login') }}"
+                       class="portal-button">
+                        Login →
+                    </a>
+
+                </div>
+
+
+                <div class="portal-card">
+
+                    <div class="card-icon">03</div>
+
+                    <h3>Administrator</h3>
+
+                    <p>
+                        Authorized administrators can
+                        access the application management portal.
+                    </p>
+
+                    <a href="{{ url_for('admin_login') }}"
+                       class="portal-button">
+                        Admin Login →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="about">
+
+        <p>
+            © 2026 RegisterHub. All rights reserved.
+        </p>
+
+        <p>
+            A simple and secure registration experience.
+        </p>
+
+    </footer>
+
+</body>
+</html>
