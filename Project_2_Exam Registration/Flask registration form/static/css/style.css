@@ -452,3 +452,311 @@ footer {
         gap: 8px;
     }
 }
+
+
+/* =================================
+   REGISTERHUB - ADMIN LOGIN STYLES
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.register-page {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fc;
+    color: #172b4d;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.logo h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #172b4d;
+}
+
+.logo span {
+    color: #3478d4;
+}
+
+.home-link {
+    text-decoration: none;
+    color: #3478d4;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.home-link:hover {
+    color: #174d91;
+}
+
+/* MAIN SECTION */
+
+.register-main {
+    min-height: calc(100vh - 150px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 8%;
+}
+
+.register-wrapper {
+    width: 100%;
+    max-width: 1150px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+/* LEFT INTRODUCTION */
+
+.register-intro {
+    max-width: 480px;
+}
+
+.welcome-tag {
+    display: inline-block;
+    background: #e5efff;
+    color: #2868c7;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.register-intro h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #172b4d;
+    margin-bottom: 22px;
+}
+
+.register-intro h1 span {
+    color: #3478d4;
+}
+
+.register-intro p {
+    color: #66758b;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.intro-points {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.intro-points div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #34445e;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.check-icon {
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dceaff;
+    color: #2868c7;
+    font-weight: 700;
+}
+
+/* LOGIN CARD */
+
+.register-card {
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 14px;
+    border: 1px solid #e6ebf2;
+    border-top: 4px solid #2868c7;
+    box-shadow: 0 15px 45px rgba(31, 55, 90, 0.08);
+}
+
+.card-heading {
+    margin-bottom: 30px;
+}
+
+.form-tag {
+    color: #3478d4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.card-heading h2 {
+    color: #172b4d;
+    font-size: 26px;
+    margin: 12px 0;
+}
+
+.card-heading p {
+    color: #7a8799;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-label {
+    display: block;
+    color: #34445e;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: #fbfcfe;
+    color: #172b4d;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: #3478d4;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(52, 120, 212, 0.12);
+}
+
+.form-control::placeholder {
+    color: #a5afbd;
+}
+
+/* BUTTON */
+
+.register-button {
+    width: 100%;
+    padding: 15px;
+    background: #2868c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #174d91;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(40, 104, 199, 0.2);
+}
+
+/* ERROR MESSAGES */
+
+.error-message {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* LOGIN FOOTNOTE */
+
+.login-redirect {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+    text-align: center;
+    color: #8490a0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.register-footer {
+    padding: 20px 8%;
+    background: #ffffff;
+    border-top: 1px solid #e5eaf2;
+    display: flex;
+    justify-content: space-between;
+    color: #8490a0;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .register-wrapper {
+        gap: 35px;
+    }
+
+    .register-intro h1 {
+        font-size: 35px;
+    }
+
+    .register-card {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .register-main {
+        padding: 40px 6%;
+    }
+
+    .register-wrapper {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .register-intro {
+        max-width: 100%;
+    }
+
+    .register-intro h1 {
+        font-size: 34px;
+    }
+
+    .register-card {
+        padding: 27px 22px;
+    }
+
+    .register-footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
