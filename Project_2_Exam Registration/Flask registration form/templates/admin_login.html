@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | RegisterHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="register-page">
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="logo">
+            <h2>Register<span>Hub</span></h2>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="home-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- Admin Login Section -->
+    <main class="register-main">
+
+        <section class="register-wrapper">
+
+            <!-- Left Introduction -->
+            <div class="register-intro">
+
+                <span class="welcome-tag">
+                    ADMINISTRATION PORTAL
+                </span>
+
+                <h1>
+                    Manage your<br>
+                    <span>registration system.</span>
+                </h1>
+
+                <p>
+                    Welcome to the administration portal.
+                    Review applications, manage submissions,
+                    and monitor registration activity from
+                    your dedicated dashboard.
+                </p>
+
+                <div class="intro-points">
+
+                    <div>
+                        <span class="check-icon">✓</span>
+                        Review submitted applications
+                    </div>
+
+                    <div>
+                        <span class="check-icon">✓</span>
+                        Accept or decline applications
+                    </div>
+
+                    <div>
+                        <span class="check-icon">✓</span>
+                        Monitor registration activity
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Login Form Card -->
+            <div class="register-card">
+
+                <div class="card-heading">
+
+                    <span class="form-tag">
+                        AUTHORIZED ACCESS ONLY
+                    </span>
+
+                    <h2>Administrator Login</h2>
+
+                    <p>
+                        Enter your administrator credentials
+                        to access the dashboard.
+                    </p>
+
+                </div>
+
+
+                <form method="POST"
+                      action="{{ url_for('admin_login') }}">
+
+                    {{ form.hidden_tag() }}
+
+                    <!-- Username -->
+                    <div class="form-group">
+
+                        {{ form.username.label(class="form-label") }}
+
+                        {{ form.username(
+                            class="form-control",
+                            placeholder="Enter admin username"
+                        ) }}
+
+                        {% for error in form.username.errors %}
+                            <span class="error-message">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        {{ form.password.label(class="form-label") }}
+
+                        {{ form.password(
+                            class="form-control",
+                            placeholder="Enter admin password"
+                        ) }}
+
+                        {% for error in form.password.errors %}
+                            <span class="error-message">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <button type="submit" class="register-button">
+                        Access Admin Dashboard →
+                    </button>
+
+                </form>
+
+
+                <div class="login-redirect">
+                    This portal is restricted to authorized administrators.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="register-footer">
+
+        <p>© 2026 RegisterHub. All rights reserved.</p>
+
+        <p>Administrative Portal</p>
+
+    </footer>
+
+</body>
+</html>
