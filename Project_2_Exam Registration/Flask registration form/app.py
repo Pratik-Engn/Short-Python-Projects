@@ -23,17 +23,6 @@ class Admin(db.Model):
     username = db.Column(db.String(50), unique=True)
     password = db.Column(db.String(255))
 
-class RegisterForm(FlaskForm):
-    username = StringField('Username')
-    email = StringField('Email')
-    password = PasswordField('Password')
-
-class ApplicationForm(FlaskForm):
-    Name = StringField('Full Name', validators=[DataRequired(), Length(min=2, max=50)])
-    Mobile_Number = StringField('Mobile Number', validators=[DataRequired(), Length(min=10, max=10)])
-    Address = StringField('Address', validators=[DataRequired(), Length(min=5, max=100)])
-    Gender = StringField('Gender', validators=[DataRequired()])
-    Blood_Group = StringField('Blood Group', validators=[DataRequired()])
 
 class Application(db.Model):
     id = db.Column(db.Integer, primary_key=True)
