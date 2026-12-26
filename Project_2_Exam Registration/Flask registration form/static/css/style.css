@@ -760,3 +760,218 @@ body.register-page {
         text-align: center;
     }
 }
+
+/* =================================
+   REGISTERHUB - LOGIN PAGE
+================================= */
+
+.register-page .register-main {
+    min-height: calc(100vh - 150px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 65px 8%;
+}
+
+.register-page .register-wrapper {
+    width: 100%;
+    max-width: 1150px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.register-page .register-intro {
+    max-width: 480px;
+}
+
+.register-page .welcome-tag {
+    display: inline-block;
+    background: #e5efff;
+    color: #2868c7;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.register-page .register-intro h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #172b4d;
+    margin-bottom: 22px;
+}
+
+.register-page .register-intro h1 span {
+    color: #3478d4;
+}
+
+.register-page .register-intro p {
+    color: #66758b;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.register-page .intro-points {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.register-page .intro-points div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #34445e;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.register-page .check-icon {
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dceaff;
+    color: #2868c7;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.register-page .register-card {
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 14px;
+    border: 1px solid #e6ebf2;
+    box-shadow: 0 15px 45px rgba(31, 55, 90, 0.08);
+}
+
+.register-page .card-heading {
+    margin-bottom: 30px;
+}
+
+.register-page .card-heading h2 {
+    color: #172b4d;
+    font-size: 26px;
+    margin: 12px 0;
+}
+
+.register-page .card-heading p {
+    color: #7a8799;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.register-page .form-group {
+    margin-bottom: 22px;
+}
+
+.register-page .form-label {
+    display: block;
+    color: #34445e;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.register-page .form-control {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    background: #fbfcfe;
+    color: #172b4d;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.register-page .form-control:focus {
+    border-color: #3478d4;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(52, 120, 212, 0.12);
+}
+
+.register-page .register-button {
+    width: 100%;
+    padding: 15px;
+    background: #2868c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-page .register-button:hover {
+    background: #174d91;
+    transform: translateY(-2px);
+}
+
+.register-page .login-redirect {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+    text-align: center;
+    color: #8490a0;
+    font-size: 12px;
+}
+
+.register-page .login-redirect a {
+    color: #2868c7;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.register-page .login-redirect a:hover {
+    text-decoration: underline;
+}
+
+.register-page .error-message {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .register-page .register-wrapper {
+        gap: 35px;
+    }
+
+    .register-page .register-intro h1 {
+        font-size: 35px;
+    }
+
+    .register-page .register-card {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .register-page .register-wrapper {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .register-page .register-card {
+        padding: 27px 22px;
+    }
+
+    .register-page .register-intro h1 {
+        font-size: 34px;
+    }
+}

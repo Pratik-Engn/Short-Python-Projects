@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | RegisterHub{% endblock %}
+
+{% block navbar %}
+<a href="{{ url_for('home') }}" class="home-link">
+    Back to Home →
+</a>
+{% endblock %}
+
+{% block content %}
+
+<section class="register-main">
+
+    <section class="register-wrapper">
+
+        <div class="register-intro">
+
+            <span class="welcome-tag">APPLICANT PORTAL</span>
+
+            <h1>Welcome<br>
+                <span>back.</span>
+            </h1>
+
+            <p>
+                Sign in to your RegisterHub account to access
+                your dashboard and track your application.
+            </p>
+
+            <div class="intro-points">
+                <div>
+                    <span class="check-icon">✓</span>
+                    Access your personal dashboard
+                </div>
+
+                <div>
+                    <span class="check-icon">✓</span>
+                    Track your application status
+                </div>
+
+                <div>
+                    <span class="check-icon">✓</span>
+                    Manage your account securely
+                </div>
+            </div>
+
+        </div>
+
+        <div class="register-card">
+
+            <div class="card-heading">
+                <h2>Sign in to your account</h2>
+                <p>Enter your credentials to continue.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+
+                    {{ form.email.label(class="form-label") }}
+
+                    {{ form.email(
+                        class="form-control",
+                        placeholder="Enter your email address"
+                    ) }}
+
+                    {% for error in form.email.errors %}
+                        <span class="error-message">{{ error }}</span>
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    {{ form.password.label(class="form-label") }}
+
+                    {{ form.password(
+                        class="form-control",
+                        placeholder="Enter your password"
+                    ) }}
+
+                    {% for error in form.password.errors %}
+                        <span class="error-message">{{ error }}</span>
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit" class="register-button">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <div class="login-redirect">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create an account</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
