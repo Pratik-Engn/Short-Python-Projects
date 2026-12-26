@@ -6,6 +6,7 @@ from wtforms.validators import DataRequired, Email, Length
 import email_validator
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import inspect
+from forms import RegisterForm, ApplicationForm
 app = Flask(__name__)
 app.config['SECRET_KEY'] = '98dfb080984da720de5ca370563bea2d442eb89ca6690a6d6cbd220cfd0961d2'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
