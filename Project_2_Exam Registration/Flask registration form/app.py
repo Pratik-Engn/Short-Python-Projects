@@ -6,7 +6,7 @@ from wtforms.validators import DataRequired, Email, Length
 import email_validator
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import inspect
-from forms import RegisterForm, ApplicationForm
+from forms import RegisterForm, ApplicationForm,LoginForm
 app = Flask(__name__)
 app.config['SECRET_KEY'] = '98dfb080984da720de5ca370563bea2d442eb89ca6690a6d6cbd220cfd0961d2'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
@@ -109,20 +109,27 @@ def register():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    form = RegisterForm()
+    form = LoginForm()
 
     if form.validate_on_submit():
-        email = form.email.data
+
+        username = form.username.data
         password = form.password.data
 
-        user = User.query.filter_by(email=email).first()
+        user = User.query.filter_by(
+            username=username
+        ).first()
 
-        if user and check_password_hash(user.password, password):
+        if user and check_password_hash(
+            user.password, password
+        ):
             session['user_id'] = user.id
+
             flash('Successfully logged in!', 'success')
+
             return redirect(url_for('dashboard'))
-        else:
-            flash('Invalid email or password.', 'danger')
+
+        flash('Invalid username or password.', 'danger')
 
     return render_template('login.html', form=form)
 
@@ -140,8 +147,11 @@ def dashboard():
     ).first()
 
     if existing_application:
-        flash('You have already submitted your application!', 'warning')
-        return render_template('dashboard.html', form=None)
+        return render_template(
+        'dashboard.html',
+        form=None,
+        application=existing_application
+    )
 
     form = ApplicationForm()
 

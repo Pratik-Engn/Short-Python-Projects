@@ -22,3 +22,14 @@ class ApplicationForm(FlaskForm):
     Address = StringField('Address', validators=[DataRequired(), Length(min=5, max=100)])
     Gender = StringField('Gender', validators=[DataRequired()])
     Blood_Group = StringField('Blood Group', validators=[DataRequired()])
+
+class LoginForm(FlaskForm):
+    username = StringField(
+        'Username',
+        validators=[DataRequired()]
+    )
+
+    password = PasswordField(
+        'Password',
+        validators=[DataRequired()]
+    )

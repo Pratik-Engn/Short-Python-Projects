@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applicant Dashboard | RegisterHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="dashboard-navbar">
+
+        <div class="brand">
+            Register<span>Hub</span>
+        </div>
+
+        <div class="navbar-right">
+
+            <span class="portal-label">APPLICANT PORTAL</span>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Logout <span>→</span>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="section-tag">YOUR DASHBOARD</span>
+
+                <h1>
+                    Welcome to your<br>
+                    <span>Applicant Portal.</span>
+                </h1>
+
+                <p>
+                    Complete your application and submit your
+                    details for administrative review.
+                </p>
+
+            </div>
+
+            <div class="account-status">
+                <span class="status-dot"></span>
+                Account Active
+            </div>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+
+                <div class="message-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-layout">
+
+
+            <!-- APPLICATION CARD -->
+            <div class="application-card">
+
+
+                {% if form %}
+
+                    <!-- APPLICATION FORM -->
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <span class="form-tag">
+                                APPLICATION FORM
+                            </span>
+
+                            <h2>Submit Your Application</h2>
+
+                            <p>
+                                Please provide accurate information
+                                in all the fields below.
+                            </p>
+
+                        </div>
+
+                        <span class="step-label">
+                            STEP 01
+                        </span>
+
+                    </div>
+
+
+                    <form method="POST"
+                          action="{{ url_for('dashboard') }}">
+
+                        {{ form.hidden_tag() }}
+
+                        <div class="form-grid">
+
+
+                            <!-- FULL NAME -->
+                            <div class="form-group full-width">
+
+                                {{ form.Name.label(class="form-label") }}
+
+                                {{ form.Name(
+                                    class="form-control",
+                                    placeholder="Enter your full name"
+                                ) }}
+
+                                {% for error in form.Name.errors %}
+
+                                    <span class="error-message">
+                                        {{ error }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- MOBILE NUMBER -->
+                            <div class="form-group">
+
+                                {{ form.Mobile_Number.label(class="form-label") }}
+
+                                {{ form.Mobile_Number(
+                                    class="form-control",
+                                    placeholder="10-digit mobile number"
+                                ) }}
+
+                                {% for error in form.Mobile_Number.errors %}
+
+                                    <span class="error-message">
+                                        {{ error }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- GENDER -->
+                            <div class="form-group">
+
+                                {{ form.Gender.label(class="form-label") }}
+
+                                {{ form.Gender(
+                                    class="form-control",
+                                    placeholder="Enter your gender"
+                                ) }}
+
+                                {% for error in form.Gender.errors %}
+
+                                    <span class="error-message">
+                                        {{ error }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- ADDRESS -->
+                            <div class="form-group full-width">
+
+                                {{ form.Address.label(class="form-label") }}
+
+                                {{ form.Address(
+                                    class="form-control",
+                                    placeholder="Enter your complete address"
+                                ) }}
+
+                                {% for error in form.Address.errors %}
+
+                                    <span class="error-message">
+                                        {{ error }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- BLOOD GROUP -->
+                            <div class="form-group full-width">
+
+                                {{ form.Blood_Group.label(class="form-label") }}
+
+                                {{ form.Blood_Group(
+                                    class="form-control",
+                                    placeholder="Example: O+, B+, AB-"
+                                ) }}
+
+                                {% for error in form.Blood_Group.errors %}
+
+                                    <span class="error-message">
+                                        {{ error }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- FORM SUBMISSION -->
+                        <div class="form-footer">
+
+                            <p>
+                                Please verify your information before submitting.
+                            </p>
+
+                            <button type="submit" class="submit-button">
+                                Submit Application →
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                {% else %}
+
+
+                    <!-- ALREADY SUBMITTED SCREEN -->
+
+                    <div class="submitted-state">
+
+                        <div class="success-icon">
+                            ✓
+                        </div>
+
+                        <span class="form-tag">
+                            APPLICATION RECEIVED
+                        </span>
+
+                        <h2>Application Submitted Successfully!</h2>
+
+                        <p>
+                            Thank you for submitting your application.
+                            Your information has been received and is
+                            awaiting administrative review.
+                        </p>
+
+                        <div class="application-status">
+
+                            <span class="status-dot"></span>
+
+                            <div>
+                                <strong>Application Status</strong>
+                                <p>Submitted – Pending Review</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- RIGHT INFORMATION PANEL -->
+            <aside class="information-panel">
+
+
+                <div class="info-card">
+
+                    <span class="info-number">01</span>
+
+                    <h3>Complete Your Details</h3>
+
+                    <p>
+                        Enter your personal information carefully
+                        in the application form.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-number">02</span>
+
+                    <h3>Submit Your Application</h3>
+
+                    <p>
+                        Review your information before submitting
+                        your application.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-number">03</span>
+
+                    <h3>Administrative Review</h3>
+
+                    <p>
+                        Your application will be reviewed by
+                        the administration team.
+                    </p>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <h3>Need Assistance?</h3>
+
+                    <p>
+                        Contact the administration team if you
+                        need assistance with your application.
+                    </p>
+
+                </div>
+
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <p>© 2026 RegisterHub. All rights reserved.</p>
+
+        <p>Simple. Secure. Convenient.</p>
+
+    </footer>
+
+
+</body>
+</html>
