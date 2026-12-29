@@ -100,8 +100,10 @@ def register():
 
         db.session.add(new_user)
         db.session.commit()
+ 
+        flash('Registration successful! You can now log in.', 'success')
+ 
 
-        flash('Successfully registered!', 'success')
 
         return redirect(url_for('login'))
 
@@ -110,8 +112,9 @@ def register():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
 
-    # Already logged in? Go straight to dashboard.
+    # Check whether the user is already logged in
     if 'user_id' in session:
+        flash('You are already logged in!', 'info')
         return redirect(url_for('dashboard'))
 
     form = LoginForm()
@@ -121,22 +124,28 @@ def login():
         username = form.username.data.strip()
         password = form.password.data
 
-        user = User.query.filter_by(
-            username=username
-        ).first()
+        user = User.query.filter_by(username=username).first()
 
         if user and check_password_hash(user.password, password):
 
-            session.clear()
             session['user_id'] = user.id
 
-            flash('Successfully logged in!', 'success')
+            flash(
+                f'Welcome, {user.username}! You have logged in successfully.',
+                'success'
+            )
 
             return redirect(url_for('dashboard'))
 
-        flash('Invalid username or password.', 'danger')
+        else:
+            flash(
+                'Invalid username or password. Please try again.',
+                'danger'
+            )
 
     return render_template('login.html', form=form)
+
+
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
 

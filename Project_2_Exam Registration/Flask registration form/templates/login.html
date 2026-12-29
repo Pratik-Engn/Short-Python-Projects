@@ -14,6 +14,15 @@
 
 <body class="register-page">
 
+    <!-- FLASH NOTIFICATIONS -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
     <header class="navbar">
 
         <div class="logo">
@@ -151,6 +160,9 @@
         <p>Simple. Secure. Convenient.</p>
 
     </footer>
+
+    <!-- JAVASCRIPT NOTIFICATIONS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
 </html>

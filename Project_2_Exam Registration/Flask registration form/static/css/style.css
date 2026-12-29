@@ -975,3 +975,45 @@ body.register-page {
         font-size: 34px;
     }
 }
+
+
+/* LOGIN NOTIFICATIONS */
+
+.alert {
+    position: fixed;
+    top: 95px;
+    right: 25px;
+    z-index: 9999;
+    min-width: 280px;
+    max-width: 420px;
+    padding: 16px 22px;
+    border-radius: 9px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.alert-success {
+    background: #e5f7ed;
+    color: #207a47;
+    border: 1px solid #c7ead5;
+}
+
+.alert-danger {
+    background: #fdeaea;
+    color: #bd3535;
+    border: 1px solid #f5cccc;
+}
+
+.alert-warning {
+    background: #fff5df;
+    color: #986500;
+    border: 1px solid #f4e2b5;
+}
+
+.alert-info {
+    background: #e7f0ff;
+    color: #2868c7;
+    border: 1px solid #cddfff;
+}
