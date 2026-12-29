@@ -109,20 +109,25 @@ def register():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
+
+    # Already logged in? Go straight to dashboard.
+    if 'user_id' in session:
+        return redirect(url_for('dashboard'))
+
     form = LoginForm()
 
     if form.validate_on_submit():
 
-        username = form.username.data
+        username = form.username.data.strip()
         password = form.password.data
 
         user = User.query.filter_by(
             username=username
         ).first()
 
-        if user and check_password_hash(
-            user.password, password
-        ):
+        if user and check_password_hash(user.password, password):
+
+            session.clear()
             session['user_id'] = user.id
 
             flash('Successfully logged in!', 'success')
@@ -132,7 +137,6 @@ def login():
         flash('Invalid username or password.', 'danger')
 
     return render_template('login.html', form=form)
-
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
 
