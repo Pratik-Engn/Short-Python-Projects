@@ -253,6 +253,100 @@ def admin_login():
 
     return render_template('admin_login.html', form=form)
 
+@app.route('/admin/dashboard')
+def admin_dashboard():
+
+    if 'admin_id' not in session:
+        flash('Please log in as administrator.', 'warning')
+        return redirect(url_for('admin_login'))
+
+    applications = (
+        db.session.query(Application, User)
+        .join(User, Application.user_id == User.id)
+        .order_by(Application.id.desc())
+        .all()
+    )
+
+    total = Application.query.count()
+
+    accepted = Application.query.filter_by(
+        status='Accepted'
+    ).count()
+
+    declined = Application.query.filter_by(
+        status='Declined'
+    ).count()
+
+    pending = Application.query.filter_by(
+        status='Pending'
+    ).count()
+
+    reviewed = accepted + declined
+
+    acceptance_rate = (
+        (accepted / reviewed) * 100 if reviewed else 0
+    )
+
+    return render_template(
+        'admin_dashboard.html',
+        applications=applications,
+        total=total,
+        accepted=accepted,
+        declined=declined,
+        pending=pending,
+        acceptance_rate=round(acceptance_rate, 1)
+    )
+
+@app.route(
+    '/admin/application/<int:application_id>/<action>',
+    methods=['POST']
+)
+def review_application(application_id, action):
+
+    if 'admin_id' not in session:
+        flash('Administrator login required.', 'warning')
+        return redirect(url_for('admin_login'))
+
+    if action not in ['accept', 'decline']:
+        flash('Invalid review action.', 'danger')
+        return redirect(url_for('admin_dashboard'))
+
+    application = db.session.get(Application, application_id)
+
+    if application is None:
+        flash('Application not found.', 'danger')
+        return redirect(url_for('admin_dashboard'))
+
+    if application.status != 'Pending':
+        flash('This application has already been reviewed.', 'warning')
+        return redirect(url_for('admin_dashboard'))
+
+    if action == 'accept':
+        application.status = 'Accepted'
+    else:
+        application.status = 'Declined'
+
+    application.reviewed_at = db.func.now()
+    application.reviewed_by = session['admin_id']
+
+    db.session.commit()
+
+    flash(
+        f'Application #{application.id} has been {application.status.lower()}.',
+        'success'
+    )
+
+    return redirect(url_for('admin_dashboard'))
+
+@app.route('/admin/logout')
+def admin_logout():
+
+    session.pop('admin_id', None)
+
+    flash('Administrator logged out successfully.', 'success')
+
+    return redirect(url_for('admin_login'))
+
 with app.app_context():
 
     db.create_all()

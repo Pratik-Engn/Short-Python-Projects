@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | RegisterHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_dashboard.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NOTIFICATIONS -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- NAVIGATION -->
+    <header class="admin-navbar">
+        <div class="admin-logo">
+            Register<span>Hub</span>
+            <small>ADMINISTRATION</small>
+        </div>
+
+        <div class="admin-nav-right">
+            <span>Welcome, Pratik</span>
+            <a href="{{ url_for('admin_logout') }}">Logout →</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- HEADING -->
+        <section class="admin-heading">
+            <div>
+                <span class="admin-tag">CONTROL PANEL</span>
+                <h1>Application Management</h1>
+                <p>Review and manage submitted applications.</p>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Applications</span>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="stat-card pending-stat">
+                <span>Pending Review</span>
+                <h2>{{ pending }}</h2>
+            </div>
+
+            <div class="stat-card accepted-stat">
+                <span>Accepted</span>
+                <h2>{{ accepted }}</h2>
+            </div>
+
+            <div class="stat-card declined-stat">
+                <span>Declined</span>
+                <h2>{{ declined }}</h2>
+            </div>
+
+        </section>
+
+        <!-- ACCEPTANCE RATE -->
+        <section class="rate-card">
+            <div>
+                <h3>Acceptance Rate</h3>
+                <p>Percentage of reviewed applications that were accepted.</p>
+            </div>
+
+            <strong>{{ acceptance_rate }}%</strong>
+        </section>
+
+        <!-- APPLICATION LIST -->
+        <section class="applications-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Submitted Applications</h2>
+                    <p>Select an application to view its full details.</p>
+                </div>
+            </div>
+
+            {% if applications %}
+
+                <div class="application-list">
+
+                    {% for application, user in applications %}
+
+                        <details class="application-folder">
+
+                            <summary class="folder-summary">
+
+                                <div class="folder-icon">
+                                    <span>▣</span>
+                                </div>
+
+                                <div class="applicant-info">
+                                    <h3>{{ application.Name }}</h3>
+                                    <p>{{ user.email }}</p>
+                                    <small>
+                                        Application #{{ application.id }}
+                                    </small>
+                                </div>
+
+                                <span class="status status-{{ application.status|lower }}">
+                                    {{ application.status }}
+                                </span>
+
+                                <span class="expand-icon">⌄</span>
+
+                            </summary>
+
+                            <!-- FULL APPLICATION DETAILS -->
+                            <div class="application-details">
+
+                                <h3>Application Information</h3>
+
+                                <div class="details-grid">
+
+                                    <div>
+                                        <label>Full Name</label>
+                                        <p>{{ application.Name }}</p>
+                                    </div>
+
+                                    <div>
+                                        <label>Email Address</label>
+                                        <p>{{ user.email }}</p>
+                                    </div>
+
+                                    <div>
+                                        <label>Username</label>
+                                        <p>{{ user.username }}</p>
+                                    </div>
+
+                                    <div>
+                                        <label>Mobile Number</label>
+                                        <p>{{ application.Mobile_Number }}</p>
+                                    </div>
+
+                                    <div>
+                                        <label>Gender</label>
+                                        <p>{{ application.Gender }}</p>
+                                    </div>
+
+                                    <div>
+                                        <label>Blood Group</label>
+                                        <p>{{ application.Blood_Group }}</p>
+                                    </div>
+
+                                    <div class="full-width">
+                                        <label>Address</label>
+                                        <p>{{ application.Address }}</p>
+                                    </div>
+
+                                </div>
+
+                                {% if application.status == 'Pending' %}
+
+                                    <div class="review-actions">
+
+                                        <form method="POST"
+                                              action="{{ url_for(
+                                                'review_application',
+                                                application_id=application.id,
+                                                action='accept'
+                                              ) }}">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="accept-button">
+                                                ✓ Accept Application
+                                            </button>
+                                        </form>
+
+                                        <form method="POST"
+                                              action="{{ url_for(
+                                                'review_application',
+                                                application_id=application.id,
+                                                action='decline'
+                                              ) }}">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="decline-button">
+                                                ✕ Decline Application
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="reviewed-message">
+                                        This application has already been reviewed.
+                                        {% if application.reviewed_at %}
+                                            <p>
+                                                Reviewed on:
+                                                {{ application.reviewed_at.strftime('%d %b %Y, %I:%M %p') }}
+                                            </p>
+                                        {% endif %}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </details>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>No applications yet</h3>
+                    <p>Submitted applications will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
