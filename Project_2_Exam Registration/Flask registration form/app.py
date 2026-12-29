@@ -224,8 +224,33 @@ def admin_login():
         pass
 
     return render_template('admin_login.html', form=form)
+
 with app.app_context():
+
     db.create_all()
+
+    # Create the default administrator if one doesn't exist
+    existing_admin = Admin.query.filter_by(
+        username='admin'
+    ).first()
+
+    if not existing_admin:
+
+        admin_password = generate_password_hash('0000')
+
+        new_admin = Admin(
+            username='admin',
+            password=admin_password
+        )
+
+        db.session.add(new_admin)
+        db.session.commit()
+
+        print("Administrator account created successfully!")
+
+    else:
+        print("Administrator account already exists.")
+
     print("Database tables:", db.metadata.tables.keys())
 
 
