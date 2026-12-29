@@ -7,7 +7,9 @@ import email_validator
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import inspect
 from forms import RegisterForm, ApplicationForm,LoginForm,AdminLoginForm
+from flask_wtf.csrf import CSRFProtect
 app = Flask(__name__)
+csrf = CSRFProtect(app)
 app.config['SECRET_KEY'] = '98dfb080984da720de5ca370563bea2d442eb89ca6690a6d6cbd220cfd0961d2'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 
