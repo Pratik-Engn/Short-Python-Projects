@@ -6,15 +6,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Admin Login | RegisterHub</title>
+    <title>Administrator Login | RegisterHub</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 </head>
 
 <body class="register-page">
 
-    <!-- Navigation -->
+    <!-- FLASH NOTIFICATIONS -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- NAVIGATION -->
     <header class="navbar">
 
         <div class="logo">
@@ -22,90 +36,83 @@
         </div>
 
         <a href="{{ url_for('home') }}" class="home-link">
-            ← Back to Home
+            Back to Home →
         </a>
 
     </header>
 
-
-    <!-- Admin Login Section -->
+    <!-- ADMIN LOGIN SECTION -->
     <main class="register-main">
 
         <section class="register-wrapper">
 
-            <!-- Left Introduction -->
+            <!-- INTRODUCTION -->
             <div class="register-intro">
 
                 <span class="welcome-tag">
-                    ADMINISTRATION PORTAL
+                    RESTRICTED ADMINISTRATOR PORTAL
                 </span>
 
                 <h1>
-                    Manage your<br>
-                    <span>registration system.</span>
+                    Welcome<br>
+                    <span>Administrator.</span>
                 </h1>
 
                 <p>
-                    Welcome to the administration portal.
-                    Review applications, manage submissions,
-                    and monitor registration activity from
-                    your dedicated dashboard.
+                    Access the RegisterHub administration portal
+                    to manage applicant registrations and review
+                    submitted applications.
                 </p>
 
                 <div class="intro-points">
 
                     <div>
                         <span class="check-icon">✓</span>
-                        Review submitted applications
+                        Review applicant information
                     </div>
 
                     <div>
                         <span class="check-icon">✓</span>
-                        Accept or decline applications
+                        Approve or reject applications
                     </div>
 
                     <div>
                         <span class="check-icon">✓</span>
-                        Monitor registration activity
+                        Manage application records
                     </div>
 
                 </div>
 
             </div>
 
-
-            <!-- Login Form Card -->
+            <!-- LOGIN CARD -->
             <div class="register-card">
 
                 <div class="card-heading">
-
-                    <span class="form-tag">
-                        AUTHORIZED ACCESS ONLY
-                    </span>
 
                     <h2>Administrator Login</h2>
 
                     <p>
                         Enter your administrator credentials
-                        to access the dashboard.
+                        to access the control panel.
                     </p>
 
                 </div>
-
 
                 <form method="POST"
                       action="{{ url_for('admin_login') }}">
 
                     {{ form.hidden_tag() }}
 
-                    <!-- Username -->
+                    <!-- USERNAME -->
                     <div class="form-group">
 
                         {{ form.username.label(class="form-label") }}
 
                         {{ form.username(
                             class="form-control",
-                            placeholder="Enter admin username"
+                            placeholder="Enter administrator username",
+                            autocomplete="username"
                         ) }}
 
                         {% for error in form.username.errors %}
@@ -116,15 +123,15 @@
 
                     </div>
 
-
-                    <!-- Password -->
+                    <!-- PASSWORD -->
                     <div class="form-group">
 
                         {{ form.password.label(class="form-label") }}
 
                         {{ form.password(
                             class="form-control",
-                            placeholder="Enter admin password"
+                            placeholder="Enter administrator password",
+                            autocomplete="current-password"
                         ) }}
 
                         {% for error in form.password.errors %}
@@ -135,14 +142,12 @@
 
                     </div>
 
-
-                    <!-- Submit -->
+                    <!-- SUBMIT -->
                     <button type="submit" class="register-button">
                         Access Admin Dashboard →
                     </button>
 
                 </form>
-
 
                 <div class="login-redirect">
                     This portal is restricted to authorized administrators.
@@ -154,15 +159,17 @@
 
     </main>
 
-
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="register-footer">
 
         <p>© 2026 RegisterHub. All rights reserved.</p>
 
-        <p>Administrative Portal</p>
+        <p>Administrator Access Only.</p>
 
     </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
 </html>

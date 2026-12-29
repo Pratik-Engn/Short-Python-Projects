@@ -6,7 +6,7 @@ from wtforms.validators import DataRequired, Email, Length
 import email_validator
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import inspect
-from forms import RegisterForm, ApplicationForm,LoginForm
+from forms import RegisterForm, ApplicationForm,LoginForm,AdminLoginForm
 app = Flask(__name__)
 app.config['SECRET_KEY'] = '98dfb080984da720de5ca370563bea2d442eb89ca6690a6d6cbd220cfd0961d2'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
@@ -217,11 +217,39 @@ def admin():
 
 @app.route('/admin/login', methods=['GET', 'POST'])
 def admin_login():
+
+    if 'admin_id' in session:
+        return redirect(url_for('admin_dashboard'))
+
     form = AdminLoginForm()
 
     if form.validate_on_submit():
-        # Admin authentication will go here
-        pass
+
+        username = form.username.data.strip()
+        password = form.password.data
+
+        admin = Admin.query.filter_by(
+            username=username
+        ).first()
+
+        if admin and check_password_hash(
+            admin.password, password
+        ):
+
+            session['admin_id'] = admin.id
+
+            flash(
+                'Welcome, Pratik! Admin login successful.',
+                'success'
+            )
+
+            return redirect(url_for('admin_dashboard'))
+
+        else:
+            flash(
+                'Invalid administrator credentials.',
+                'danger'
+            )
 
     return render_template('admin_login.html', form=form)
 

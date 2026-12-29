@@ -32,4 +32,16 @@ class LoginForm(FlaskForm):
     password = PasswordField(
         'Password',
         validators=[DataRequired()]
+
+    )
+class AdminLoginForm(FlaskForm):
+
+    username = StringField(
+        'Administrator Username',
+        validators=[DataRequired()]
+    )
+
+    password = PasswordField(
+        'Administrator Password',
+        validators=[DataRequired()]
     )
